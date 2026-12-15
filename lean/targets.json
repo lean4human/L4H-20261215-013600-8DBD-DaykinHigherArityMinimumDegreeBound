@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DBD-DaykinHigherArityMinimumDegreeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a697370f901ec68fcd1d4cedbfe890ed617caa3585f25a7e64d3baf090db628c",
+      "source": {
+        "revision": "db3e7d1094a1e90b5c1828dc4d46feb695dd25cb",
+        "path": "README.md",
+        "sha256": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef",
+        "authors": [
+          "Peter Frankl",
+          "David E. Daykin"
+        ],
+        "locator": "Section 1, the known range following Conjecture 1.4, page 2",
+        "prior_credit": "Frankl proves the extension of Daykin's conjecture to this range, extending the earlier result of Daykin and Frankl."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $r\\ge 5$ and each finite nonempty ground set, a covering $r$-wise union family has a point of degree at most $2^n/2^{r+1}$.",
+          "title": "Minimum degree bound for covering union families of higher arity",
+          "value": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently."
+        },
+        "zh": {
+          "statement": "对任意整数 $r\\ge 5$ 和任意有限非空全集，覆盖的 $r$ 重并集族有一点的度至多为 $2^n/2^{r+1}$。",
+          "title": "高元覆盖并集族的最小度上界",
+          "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
+        }
+      }
+    }
+  }
 }

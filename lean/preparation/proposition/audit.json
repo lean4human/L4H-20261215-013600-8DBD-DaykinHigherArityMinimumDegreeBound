@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On a ground set of size at most the arity, a covering family would yield a covering tuple, so the hypotheses force a larger finite set.",
+      "clause": "source-result",
+      "conclusion": "The target asks for a vertex whose count times the power of two for the arity plus one is at most the size of the whole powerset.",
+      "definitions": "The minimum degree is the smallest membership count, and the union restriction is expressed by an additive deficit of at least one.",
+      "dependencies": "Use the dual family terminology in Frankl’s original paper. The proof is in Section four for arities at least seven and Section eight for arities five and six.",
+      "hypotheses": "Every ground point must occur in some member. The union of every tuple at the chosen arity has a missing point, even with repeated choices.",
+      "nonvacuity": "The family of the empty set and all singletons on one more point than the arity is covering and attains the bound.",
+      "quantifiers": "Every arity at least five and every positive-size ground set are quantified, with a vertex witness for each eligible family.",
+      "scope_and_credit": "The reference now locates Conjecture one dot six and Theorem one dot seven on printed page one hundred ninety-seven and cites the correct proof sections.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f850469b4b41974b99fb05cb4935806a25dbd70701024bc7df612627b8885f52",
+  "repository": "lean4human/L4H-20261215-013600-8DBD-DaykinHigherArityMinimumDegreeBound",
+  "reviewer_operation": "site-review-4Jy_PY-7GhujJqlLHMPGAB0H7iASLUMxVXaorsh--cI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim and the dependencies at Section 1, the known range following Conjecture 1.4, page 2 against the exact frozen proposition. The original theorem supplies the same restriction on arity and the same scaled minimum-degree bound. The revised citation names both proof sections.",
+  "source_digest": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef",
+  "target_id": "proposition"
+}

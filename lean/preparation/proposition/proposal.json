@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Daykin and Frankl proved Conjecture 1.4 for $r\\geq 25$ [ DF ] , and in [ F91 ] it was extended to $r\\geq 5$ . However the cases $r=3,4$ of Conjecture 1.4 resisted all efforts.",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, 1 ≤ n → 5 ≤ r → ∀ F : Family n,\n    (∀ x : Fin n, ∃ A ∈ F, x ∈ A) → unionDeficitAtLeast F r 1 →\n    ∃ x : Fin n, 2 ^ (r + 1) * degree F x ≤ 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-db3e7d1094a1e90b5c1828dc4d46feb695dd25cb",
+  "reading": {
+    "en": {
+      "contribution": "The union premise is the dual formulation used by Frankl. A degree is the cardinality of the members containing the point. The Lean conclusion multiplies through by the positive power of two.",
+      "credit": "Frankl proves the extension of Daykin's conjecture to this range, extending the earlier result of Daykin and Frankl.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "For each integer $r\\ge 5$ and each finite nonempty ground set, a covering $r$-wise union family has a point of degree at most $2^n/2^{r+1}$.",
+      "title": "Minimum degree bound for covering union families of higher arity"
+    },
+    "zh": {
+      "contribution": "把择取成员后的并集条件写成对偶相交条件。度由含指定点的成员数给出。形式命题乘过正的二次幂分母。",
+      "credit": "Peter Frankl 将 Daykin 猜想的结论推广到此范围，延续他与 David E. Daykin 先前证明的范围。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "对任意整数 $r\\ge 5$ 和任意有限非空全集，覆盖的 $r$ 重并集族有一点的度至多为 $2^n/2^{r+1}$。",
+      "title": "高元覆盖并集族的最小度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DBD-DaykinHigherArityMinimumDegreeBound",
+  "review_scope": {
+    "boundary_cases": "If the number of ground-set points is at most the arity, coverage lets one cover the ground set by a selection padded with repetitions. The premises then contradict each other.",
+    "correspondence": {
+      "conclusion": "For each integer $r\\ge 5$ and each finite nonempty ground set, a covering $r$-wise union family has a point of degree at most $2^n/2^{r+1}$.",
+      "correspondence": "The union premise is the dual formulation used by Frankl. A degree is the cardinality of the members containing the point. The Lean conclusion multiplies through by the positive power of two.",
+      "definitions": "Degree counts the members containing a point.",
+      "hypotheses": "The ground set is nonempty and every ground-set point occurs in at least one member. Any selection of the stated number of members, allowing repeats, omits a ground-set point.",
+      "reviewer": "site-review-4Jy_PY-7GhujJqlLHMPGAB0H7iASLUMxVXaorsh--cI",
+      "scope": "Section 1, the known range following Conjecture 1.4, page 2",
+      "source_statement": "For each integer $r\\ge 5$ and each finite nonempty ground set, a covering $r$-wise union family has a point of degree at most $2^n/2^{r+1}$."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The family of sets meeting a distinguished subset in at most one point supplies the sharp instance when the ground set is large enough.",
+    "preparer": "site-publication-db3e7d1094a1e90b5c1828dc4d46feb695dd25cb",
+    "reviewer": "site-review-4Jy_PY-7GhujJqlLHMPGAB0H7iASLUMxVXaorsh--cI",
+    "source_sha256": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef",
+    "target_digest": "a697370f901ec68fcd1d4cedbfe890ed617caa3585f25a7e64d3baf090db628c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "David E. Daykin"
+    ],
+    "locator": "Section 1, the known range following Conjecture 1.4, page 2",
+    "path": "README.md",
+    "prior_credit": "Frankl proves the extension of Daykin's conjecture to this range, extending the earlier result of Daykin and Frankl.",
+    "revision": "db3e7d1094a1e90b5c1828dc4d46feb695dd25cb",
+    "sha256": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef"
+  },
+  "source_digest": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef",
+  "sources": {
+    "README.md": {
+      "sha256": "634c3c8d00575e278b01b30e238e1df250c4c5c3deee7e567834af4ca530a1ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef degree {n : ℕ} (F : Family n) (x : Fin n) : ℕ :=\n  (F.filter fun A => x ∈ A).card\n\ndef unionDeficitAtLeast {n : ℕ} (F : Family n) (r d : ℕ) : Prop :=\n  ∀ A : Fin r → Finset (Fin n), (∀ i, A i ∈ F) →\n    ((Finset.univ.biUnion A).card : ℕ) + d ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, 1 ≤ n → 5 ≤ r → ∀ F : Family n,\n    (∀ x : Fin n, ∃ A ∈ F, x ∈ A) → unionDeficitAtLeast F r 1 →\n    ∃ x : Fin n, 2 ^ (r + 1) * degree F x ≤ 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "a697370f901ec68fcd1d4cedbfe890ed617caa3585f25a7e64d3baf090db628c"
+  },
+  "target_id": "proposition"
+}
